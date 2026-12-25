@@ -1,0 +1,47 @@
+
+.qc-button {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s ease;
+}
+
+.qc-button-primary {
+  background: #ffc928;
+  color: #123d2c;
+  box-shadow: 0 5px 15px rgba(255, 201, 40, 0.2);
+}
+
+.qc-button-primary:hover {
+  background: #f5ba00;
+  transform: translateY(-2px);
+}
+
+.qc-button-secondary {
+  background: #078b3d;
+  color: #fff;
+}
+
+.qc-button-secondary:hover {
+  background: #056d30;
+}
+
+.qc-button:active {
+  transform: scale(0.97);
+}
+
+.qc-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

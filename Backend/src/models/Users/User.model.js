@@ -23,37 +23,18 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
-    phone: {
-      type: String,
-    },
-
     password: {
       type: String,
       required: true,
     },
 
-    role: {
+    phone: {
       type: String,
-      enum: [
-        "customer",
-        "Admin",
-        "DeliveryPartner",
-        "PickerPacker",
-        "ServiceProvider",
-        "PurchasePartner",
-      ],
-      default: "customer",
+      required: true
     },
-
-    status: {
-      type: String,
-      enum: ["active", "inactive", "blocked"],
-      default: "active",
-    },
-
-    isActive: {
+    isVerified: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   { timestamps: true },

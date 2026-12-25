@@ -23,18 +23,6 @@ const serviceProviderSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-
-    password: {
-      type: String,
-      required: true,
-    },
-
-    phone: {
-      type: String,
-      required: true,
-      unique: true,
-    },
-
     assignedOrders: [
       {
         type: mongoose.Schema.Types.ObjectId,

@@ -24,12 +24,6 @@ const pickerSchema = new mongoose.Schema(
       minlength: 8,
     },
 
-    phone: {
-      type: String,
-      required: true,
-      unique: true,
-    },
-
     employeeId: {
       type: String,
       unique: true,

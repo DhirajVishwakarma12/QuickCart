@@ -8,12 +8,6 @@ const customerSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    
-    phone: {
-      type: String,
-      required: true,
-      unique: true,
-    },
 
     addresses: [
       {

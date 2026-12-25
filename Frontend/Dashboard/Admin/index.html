@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -10,4 +10,355 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickCart - Welcome</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f8f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .screen {
+      background: white;
+      border: 1px solid #e8eee8;
+      border-radius: 25px;
+      min-height: 680px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 8px 30px rgba(0, 60, 20, 0.07);
+      overflow: hidden;
+    }
+
+    /* Logo */
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      margin-bottom: 45px;
+    }
+
+    .logo-icon {
+      font-size: 38px;
+    }
+
+    .logo h2 {
+      font-size: 27px;
+      font-weight: 800;
+      color: #102f22;
+    }
+
+    .logo span {
+      color: #159b42;
+    }
+
+    /* Heading */
+
+    .content {
+      text-align: center;
+    }
+
+    .content h1 {
+      font-size: 31px;
+      line-height: 1.2;
+      color: #123b28;
+      margin-bottom: 18px;
+    }
+
+    .content h1 span {
+      color: #159b42;
+    }
+
+    .content p {
+      color: #626a65;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Illustration */
+
+    .illustration {
+      width: 100%;
+      height: 245px;
+      margin-top: 35px;
+      border-radius: 50%;
+      background: #eff9e9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .illustration .main-icon {
+      font-size: 125px;
+      filter: drop-shadow(0 8px 8px rgba(0,0,0,0.08));
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 38px;
+    }
+
+    .one {
+      top: 15px;
+      left: 20px;
+    }
+
+    .two {
+      right: 15px;
+      bottom: 20px;
+    }
+
+    .three {
+      top: 25px;
+      right: 25px;
+    }
+
+    /* Pagination */
+
+    .dots {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      margin-bottom: 25px;
+      padding-top: 25px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      background: #dedede;
+      border-radius: 50%;
+    }
+
+    .dot.active {
+      background: #159b42;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Buttons */
+
+    .buttons {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 17px 12px;
+      border: none;
+      border-radius: 15px;
+      background: #159b42;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #087d32;
+    }
+
+    .btn-outline {
+      background: white;
+      color: #159b42;
+      border: 1px solid #159b42;
+    }
+
+    .btn-outline:hover {
+      background: #eff9e9;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+      }
+
+      .screen {
+        min-height: 680px;
+      }
+
+      .content h1 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- SCREEN 1 -->
+
+    <section class="screen">
+
+      <div class="logo">
+        <div class="logo-icon">🛒</div>
+        <h2>Quick<span>Cart</span></h2>
+      </div>
+
+      <div class="content">
+        <h1>
+          Shop Smarter,<br>
+          <span>Live Better</span>
+        </h1>
+
+        <p>
+          Get your daily essentials<br>
+          in just a few taps.
+        </p>
+      </div>
+
+      <div class="illustration">
+        <span class="floating one">🥬</span>
+        <span class="floating three">🥖</span>
+        <span class="floating two">🍅</span>
+        <span class="main-icon">🛒</span>
+      </div>
+
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="buttons">
+        <button class="btn">Next →</button>
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 2 -->
+
+    <section class="screen">
+
+      <div class="logo">
+        <div class="logo-icon">🛒</div>
+        <h2>Quick<span>Cart</span></h2>
+      </div>
+
+      <div class="content">
+        <h1>
+          Fresh & Fast<br>
+          <span>Delivery</span>
+        </h1>
+
+        <p>
+          From our store to your home<br>
+          in no time.
+        </p>
+      </div>
+
+      <div class="illustration">
+        <span class="floating one">📦</span>
+        <span class="floating three">📍</span>
+        <span class="floating two">⚡</span>
+        <span class="main-icon">🛵</span>
+      </div>
+
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-outline">← Back</button>
+        <button class="btn">Next →</button>
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 3 -->
+
+    <section class="screen">
+
+      <div class="logo">
+        <div class="logo-icon">🛒</div>
+        <h2>Quick<span>Cart</span></h2>
+      </div>
+
+      <div class="content">
+        <h1>
+          Your Everyday<br>
+          <span>Shopping Partner</span>
+        </h1>
+
+        <p>
+          Great prices, exciting offers<br>
+          and a seamless experience.
+        </p>
+      </div>
+
+      <div class="illustration">
+        <span class="floating one">🏷️</span>
+        <span class="floating three">%</span>
+        <span class="floating two">🎁</span>
+        <span class="main-icon">🏪</span>
+      </div>
+
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+      </div>
+
+      <div class="buttons">
+        <button class="btn">Get Started →</button>
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
 </html>

@@ -10,12 +10,6 @@ const purchaseSchema = new mongoose.Schema(
       unique: true,
     },
 
-    phone: {
-      type: String,
-      required: true,
-      unique: true,
-    },
-
     employeeId: {
       type: String,
       unique: true,
