@@ -25,8 +25,10 @@ export default function RegisterPage() {
 
   return (
     <main className="auth-page">
+      <div className="register-page-back-wrap">
+        <Link className="register-page-back" to="/welcome" aria-label="Back to welcome"></Link>
+      </div>
       <section className="auth-shell auth-shell-register" aria-labelledby="register-title">
-        <Link className="auth-back" to="/welcome" aria-label="Back to welcome"><ArrowLeft size={21} /></Link>
         <Brand />
         <header className="auth-heading">
           <h1 id="register-title">Create Account</h1>
@@ -56,7 +58,6 @@ export default function RegisterPage() {
           </label>
           {error && <p className="auth-error" role="alert">{error}</p>}
           <button className="auth-submit" type="submit">Register</button>
-          <p className="auth-terms">By continuing, you agree to<br /><a href="/terms">Terms &amp; Conditions</a></p>
         </form>
         <p className="auth-switch">Already a partner? <Link to="/login">Login</Link></p>
       </section>
