@@ -6,6 +6,9 @@ import "../styles/DeliveryPages.css";
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const rows = [[UserRound, "Personal Details"], [Bike, "Vehicle Details"], [Wallet, "Bank Account"], [FileText, "Documents"]];
-  return <PhoneScreen title="Profile" backTo="/home"><button className="profile-settings" aria-label="Settings" onClick={() => navigate("/settings")}><Settings size={17} /></button><div className="profile-mini"><span>R</span><b>Rohan Sharma</b><small>+91 98765 43210</small></div>{rows.map(([Icon, label]) => <button className="mini-setting setting-button" key={label} onClick={() => label === "Vehicle Details" ? navigate("/vehicle") : navigate("/settings")}><Icon size={14} />{label}<ChevronRight size={14} /></button>)}<BottomBar active="Profile" /></PhoneScreen>;
+  const personal = JSON.parse(localStorage.getItem("quickcart-profile") || "{}");
+  const vehicle = JSON.parse(localStorage.getItem("quickcart-vehicle") || "{}");
+  const profileName = personal.fullName || "Rohan Sharma";
+  const rows = [[UserRound, "Personal Details", "/settings"], [Bike, "Vehicle Details", "/vehicle"], [Wallet, "Bank Account", "/bank-details"], [FileText, "Documents", "/kyc"]];
+  return <PhoneScreen title="Profile" backOutside hideBrand className="profile-screen"><button className="profile-settings" aria-label="Settings" onClick={() => navigate("/settings")}><Settings size={18} /></button><div className="profile-mini"><span>{profileName.slice(0, 1).toUpperCase()}</span><b>{profileName}</b><small>Delivery Partner</small><small>{personal.phone || "Phone number not added"}</small></div><div className="profile-menu">{rows.map(([Icon, label, path]) => <button className="mini-setting setting-button" key={label} onClick={() => navigate(path)}><Icon size={17} />{label}<ChevronRight size={17} /></button>)}</div><BottomBar active="Profile" /></PhoneScreen>;
 }

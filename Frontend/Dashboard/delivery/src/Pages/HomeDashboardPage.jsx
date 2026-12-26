@@ -20,7 +20,7 @@ const deliverySlides = [
 ];
 
 export default function HomeDashboardPage() {
-  const [online, setOnline] = useState(true);
+  const [online, setOnline] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();

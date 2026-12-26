@@ -1,5 +1,5 @@
-import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import DeliveryPages from "./Pages/DeliveryPages";
 import OtpVerificationPage from "./Pages/OtpVerificationPage";
 import KycVerificationPage from "./Pages/KycVerificationPage";
@@ -19,14 +19,19 @@ import PayoutsPage from "./Pages/PayoutsPage";
 import ProfilePage from "./Pages/ProfilePage";
 import SupportPage from "./Pages/SupportPage";
 import SettingsPage from "./Pages/SettingsPage";
+import BankDetailsPage from "./Pages/BankDetailsPage";
 import Onboarding from "./Pages/Onboarding";
 import RegisterPage from "./Pages/Auth/RegisterPage";
 
 function AppRoutes() {
+  const location = useLocation();
+  useEffect(() => {
+    document.documentElement.dataset.theme = localStorage.getItem("quickcart-theme") === "dark" ? "dark" : "light";
+  }, []);
   return (
+    <div className="route-transition" key={location.pathname}>
     <Routes>
-      <Route path="/" element={<DeliveryPages />} />
-      <Route path="/welcome" element={<Onboarding />} />
+      <Route path="/" element={<Onboarding />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-otp" element={<OtpVerificationPage />} />
       <Route path="/kyc" element={<KycVerificationPage />} />
@@ -46,8 +51,10 @@ function AppRoutes() {
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/support" element={<SupportPage />} />
       <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/bank-details" element={<BankDetailsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </div>
   );
 }
 

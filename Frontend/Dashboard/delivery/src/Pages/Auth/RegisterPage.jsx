@@ -20,6 +20,7 @@ export default function RegisterPage() {
     event.preventDefault();
     if (formData.phone.length !== 10) return setError("Enter a valid 10-digit phone number.");
     if (formData.password.length < 8) return setError("Password must contain at least 8 characters.");
+    localStorage.setItem("quickcart-profile", JSON.stringify({ fullName: formData.fullName, phone: `+91 ${formData.phone}`, email: formData.email }));
     navigate("/verify-otp", { state: { registration: formData } });
   };
 
