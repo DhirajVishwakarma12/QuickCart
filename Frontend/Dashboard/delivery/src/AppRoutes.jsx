@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import DeliveryPages from "./Pages/DeliveryPages";
 import OtpVerificationPage from "./Pages/OtpVerificationPage";
@@ -22,12 +22,46 @@ import SettingsPage from "./Pages/SettingsPage";
 import BankDetailsPage from "./Pages/BankDetailsPage";
 import Onboarding from "./Pages/Onboarding";
 import RegisterPage from "./Pages/Auth/RegisterPage";
+import onboardingBackground from "./assets/QuickCart-Background.webp";
+import cartLogo from "./assets/quickcart-cart-logo.png";
+import "./styles/StartupLoader.css";
+
+function StartupLoader() {
+  return (
+    <main className="startup-loader" role="status" aria-live="polite" aria-label="Loading QuickCart">
+      <img className="startup-loader__logo" src={cartLogo} alt="" />
+      <div className="startup-loader__track" aria-hidden="true"><span /></div>
+      <p>Getting things ready...</p>
+    </main>
+  );
+}
 
 function AppRoutes() {
   const location = useLocation();
+  const [isReady, setIsReady] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = localStorage.getItem("quickcart-theme") === "dark" ? "dark" : "light";
   }, []);
+  useEffect(() => {
+    let active = true;
+    const pageLoaded = document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+    const imageLoaded = new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve();
+      image.onerror = () => resolve();
+      image.src = onboardingBackground;
+      if (image.complete) resolve();
+    });
+
+    Promise.all([pageLoaded, imageLoaded, new Promise((resolve) => window.setTimeout(resolve, 900))])
+      .then(() => { if (active) setIsReady(true); });
+    return () => { active = false; };
+  }, []);
+
+  if (!isReady) return <StartupLoader />;
+
   return (
     <div className="route-transition" key={location.pathname}>
     <Routes>
