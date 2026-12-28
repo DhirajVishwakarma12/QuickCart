@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff, LockKeyhole, Smartphone } from "lucide-react";
-import cartLogo from "../assets/quickcart-cart-logo.png";
-import "../styles/AuthPages.css";
+import { Eye, EyeOff, LockKeyhole, Smartphone } from "lucide-react";
+import cartLogo from "../../assets/quickcart-cart-logo.png";
+import "../../styles/AuthPages.css";
 
 export default function LoginScreenPage() {
   const navigate = useNavigate();
@@ -15,7 +15,6 @@ export default function LoginScreenPage() {
 
   return <main className="auth-page">
     <section className="auth-shell login-shell" aria-labelledby="login-title">
-      <Link className="auth-back" to="/welcome" aria-label="Back to welcome"></Link>
       <Brand />
       <header className="auth-heading">
         <h1 id="login-title">Welcome Back!</h1>
@@ -33,7 +32,7 @@ export default function LoginScreenPage() {
           <input aria-label="Password" type={showPassword ? "text" : "password"} placeholder="Password" autoComplete="current-password" required />
           <button className="auth-icon-button" type="button" onClick={() => setShowPassword((shown) => !shown)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
         </label>
-        <button className="auth-forgot" type="button">Forgot Password?</button>
+        <Link className="auth-forgot" to="/forgot-password">Forgot Password?</Link>
         <button className="auth-submit" type="submit">Login</button>
       </form>
       <p className="auth-switch">Don't have an account? <Link to="/register">Register</Link></p>

@@ -1,12 +1,9 @@
 
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-
 import Button from "../components/common/Button";
-import "./../styles/Onboarding.css";
-
-import background from "../assets/QuickCart-Background.webp";
+import "../styles/Onboarding.css";
+import background from "../assets/Pick. Pack. Grow. with PickerPacker.png";
 
 const Onboarding = () => {
   const navigate = useNavigate();
@@ -41,7 +38,7 @@ const Onboarding = () => {
 
         <div className="onboarding-tagline">
           <span></span>
-          <p>Deliver. Earn. Grow.</p>
+          <p>Pick. Pack. Grow.</p>
           <span></span>
         </div>
 

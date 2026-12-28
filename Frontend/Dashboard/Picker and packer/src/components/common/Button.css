@@ -1,0 +1,22 @@
+.qc-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.qc-button-primary { color: #123d2c; background: #ffc928; box-shadow: 0 5px 15px rgba(255, 201, 40, .22); }
+.qc-button-primary:hover { background: #f5ba00; transform: translateY(-2px); }
+.qc-button:active { transform: scale(.98); }
+.qc-button:focus-visible { outline: 3px solid #078b3d; outline-offset: 3px; }
+.qc-button:disabled { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .qc-button { transition: none; } }

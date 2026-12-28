@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail, Smartphone, UserRound } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole, Mail, Smartphone, UserRound } from "lucide-react";
 import cartLogo from "../../assets/quickcart-cart-logo.png";
 import "../../styles/AuthPages.css";
 
@@ -26,9 +26,6 @@ export default function RegisterPage() {
 
   return (
     <main className="auth-page">
-      <div className="register-page-back-wrap">
-        <Link className="register-page-back" to="/welcome" aria-label="Back to welcome"></Link>
-      </div>
       <section className="auth-shell auth-shell-register" aria-labelledby="register-title">
         <Brand />
         <header className="auth-heading">

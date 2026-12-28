@@ -1,0 +1,19 @@
+.picker-home { min-height: 100vh; min-height: 100dvh; padding: 0 22px 40px; background: #f3f8f4; color: #17231e; }
+.picker-home__header { display: flex; align-items: center; justify-content: space-between; width: min(100%, 980px); margin: auto; padding: 20px 0; }
+.picker-home__brand { color: #075c38; font-size: 20px; font-weight: 850; letter-spacing: -.7px; text-decoration: none; }
+.picker-home__brand span { color: #e0a900; }
+.picker-home__screens { padding: 9px 14px; border: 1px solid #c9ddd0; border-radius: 10px; color: #075c38; font-size: 13px; font-weight: 700; text-decoration: none; }
+.picker-home__content { width: min(100%, 720px); margin: clamp(36px, 10vh, 100px) auto 0; }
+.picker-home__eyebrow { color: #078b3d; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+.picker-home__content h1 { margin: 10px 0; color: #103c29; font-size: clamp(32px, 7vw, 52px); letter-spacing: -1.8px; }
+.picker-home__content > p { max-width: 520px; color: #5c6b61; line-height: 1.6; }
+.picker-home__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 30px 0; }
+.picker-home__cards article { padding: 20px; border: 1px solid #e1ebe4; border-radius: 16px; background: #fff; color: #078b3d; }
+.picker-home__cards h2 { margin: 12px 0 5px; color: #183d2a; font-size: 16px; }
+.picker-home__cards p { color: #647269; font-size: 13px; }
+.picker-home__cta { display: inline-flex; align-items: center; gap: 8px; color: #078b3d; font-size: 14px; font-weight: 750; text-decoration: none; }
+.picker-pages__list { display: grid; gap: 10px; margin-top: 26px; }
+.picker-pages__list a { display: flex; justify-content: space-between; gap: 12px; padding: 15px 17px; border: 1px solid #e1ebe4; border-radius: 12px; background: white; color: #183d2a; font-weight: 700; text-decoration: none; }
+.picker-pages__list a:hover { border-color: #078b3d; }
+.picker-pages__list a span { color: #078b3d; font-size: 13px; }
+@media (max-width: 480px) { .picker-home__cards { grid-template-columns: 1fr; } .picker-home__content { margin-top: 42px; } }
